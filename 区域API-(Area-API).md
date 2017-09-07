@@ -31,10 +31,12 @@ PlayerLeaveAreaEvent
 
     public class TitleArea extends Area {
         private String message ="";
+
         public TitleArea(Map<String, Object> map) {
         	super((Location)map.get("point1"),(Location)map.get("point2"));
         	message=(String)map.get("message");
         }
+
         public TitleArea(Location point1, Location point2) {
         	super(point1, point2);
         }
