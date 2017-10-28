@@ -48,4 +48,5 @@ commands:
 	}
 ```
 参数会自动转换为对应的类型，输入的参数不足或输入错误类型的参数，就会提示准确的错误信息。
+
 支持的自动转换参数的类型有：`int`,`double`,`float`,`byte`,`short`,`long`,`boolean`,`String`,`Player`,`OfflinePlayer`。
