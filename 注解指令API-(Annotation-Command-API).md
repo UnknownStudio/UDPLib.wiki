@@ -52,4 +52,4 @@ commands:
 支持的自动转换参数的类型有：`int`,`double`,`float`,`byte`,`short`,`long`,`boolean`,`String`,`Player`,`OfflinePlayer`。
 
 ## 默认指令指令处理器
-当玩家仅输入`/test`指令时，也可以对它进行处理。仅需要将`@Command`注解的`value`设置为一个空的String类型的数组即可，例如：`@Command(value = {})`
+当玩家仅输入`/example`指令时，也可以对它进行处理。仅需要将`@Command`注解的`value`设置为一个空的String类型的数组即可，例如：`@Command(value = {})`
