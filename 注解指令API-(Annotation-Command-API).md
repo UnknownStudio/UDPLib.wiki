@@ -23,7 +23,7 @@ public class ExamplePlugin extends JavaPlugin{
 }
 ```
 最后在plugin.yml文件添加该指令：
-```
+```yaml
 name: Example
 version: 1.0.0
 main: ExamplePlugin
