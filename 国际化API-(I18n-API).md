@@ -13,13 +13,13 @@ public class ExamplePlugin extends JavaPlugin{
 }
 ```
 然后要编写语言文件，例如`lang/zh-CN.yml`文件：
-```
+```yaml
 example:
   i18n: 欢迎使用UDPL I18n API。
 ```
 
 再例如`lang/en-US.yml`文件：
-```
+```yaml
 example:
   i18n: Welcome use UDPL I18n API.
 ```
