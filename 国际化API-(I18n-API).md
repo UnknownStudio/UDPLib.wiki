@@ -12,8 +12,7 @@ public class ExamplePlugin extends JavaPlugin{
 	}
 }
 ```
-然后要编写语言文件
-例如`lang/zh-CN.yml`文件：
+然后要编写语言文件，例如`lang/zh-CN.yml`文件：
 ```
 example:
   i18n: 欢迎使用UDPL I18n API。
