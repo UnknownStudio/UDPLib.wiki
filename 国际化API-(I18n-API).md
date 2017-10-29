@@ -27,7 +27,7 @@ public class ExamplePlugin extends JavaPlugin{
 ```
 
 * SimpleI18n 是加载已经保存在 `plugins/ExamplePlugin/lang/` 下的文件，**使用该方式更利于用户自定义语言文件！**
-* ClassLoaderI18n 是通过 `ClassLoader##getResources(String name)` 获取语言文件。
+* ClassLoaderI18n 是通过 `ClassLoader#getResources(String name)` 获取语言文件。
 
 接下来向玩家发送国际化信息，例如：
 ```java
