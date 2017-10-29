@@ -28,7 +28,7 @@ public class ExamplePlugin extends JavaPlugin{
 ```yaml
 name: Example
 version: 1.0.0
-main: ExamplePlugin
+main: team.unstudio.udpl.example.ExamplePlugin
 commands:
   example:
 ```
@@ -38,14 +38,14 @@ commands:
 如上示例指令仅仅只能进行简单的指令处理，如果要求玩家输入参数，就需要使用`@Required`注解和`@Optional`注解，分别对应必要参数和可选参数。其中`@Required`注解的参数必须在第一个参数之后，而`@Optional`注解的参数必须在`@Required`注解之后。
 代码示例：
 ```java
-	@Command(value = "sendmessage",
-		senders = Player.class,
-		permission = "example.sendmessage")
-	public void sendMessage(Player player, 
-				@Required(name = "消息") String message, // 必要参数，name是参数名
-				@Optional(value = "false", name = "前缀") boolean prefix) { // 可选参数，value是默认值，name是参数名
-		player.sendMessage(prefix?player.getDisplayName()+":"+message:message);
-	}
+@Command(value = "sendmessage",
+	senders = Player.class,
+	permission = "example.sendmessage")
+public void sendMessage(Player player, 
+			@Required(name = "消息") String message, // 必要参数，name是参数名
+			@Optional(value = "false", name = "前缀") boolean prefix) { // 可选参数，value是默认值，name是参数名
+	player.sendMessage(prefix?player.getDisplayName()+":"+message:message);
+}
 ```
 参数会自动转换为对应的类型，输入的参数不足或输入错误类型的参数，就会提示准确的错误信息。
 
@@ -53,3 +53,89 @@ commands:
 
 ## 默认指令指令处理器
 当玩家仅输入`/example`指令时，也可以对它进行处理。仅需要将`@Command`注解的`value`设置为一个空的String类型的数组即可，例如：`@Command(value = {})`
+
+## 可变参数接收
+如果希望接收玩家输入的多余参数，可在指令处理方法参数的最后增加一个`String[]`类型的参数，例如：
+```java
+@Command(value = "command", // 指令名
+	senders = Player.class) // 接收的指令发送者类型
+public void example(Player player, @Required(name = "参数1") String arg1, @Optional(name = "参数2") String arg2, String[] args) { // 可选参数，value是默认值，usage是参数的用法
+	// do something
+}
+```
+
+## 指令别名
+如果希望不同名字的指令使用同一个指令处理器，可以使用`@Alias`注解。例如：
+```java
+@Command(value = {}, // 指令名
+	senders = Player.class) // 接收的指令发送者类型
+@Alias("help") // 指令别名
+@Alias("info") // 指令别名
+public void example(Player player) { // 可选参数，value是默认值，usage是参数的用法
+	// do something
+}
+```
+这样，玩家输入`/example`或`/example help`或`/example info`时，都会调用同一个指令处理器。
+
+## 自定义参数处理器
+如果希望添加对其他参数的自动转换，可以实现`CommandParameterHandler`接口，现在我们希望增加一个`Material`类型的参数处理器，代码如下：
+```java
+public class MaterialParameterHandler implements CommandParameterHandler{
+
+	@Override
+	public Object transform(String value) { // 参数转换
+		return Material.valueOf(value);
+	}
+	
+	@Override
+	public List<String> tabComplete(String value) { // 自动补全
+		return Arrays.stream(Material.values())
+			.map(material->material.name())
+			.filter(material->material.startsWith(value))
+			.collect(Collectors.toList());
+	}
+
+}
+```
+
+接下来，在指令注册中添加自定义的参数处理器:
+```java
+AnnoCommandManager.builder().name("example").plugin(this).parameterHandler(Material.class, new MaterialParameterHandler()).build().addHandler(new ExampleCommand()).registerCommand();
+```
+
+现在，就可以在指令处理类中使用了，一个给予玩家物品的指令例子如下：
+```java
+@Command(value = "give",
+	senders = Player.class,
+	permission = "example.give")
+public void give(Player player, 
+		@Required(name = "物品") Material material,
+		@Optional(value = "1", name = "数量") int amount,
+		@Optional(value = "0", name = "损害值") short damage) {
+	player.getInventory().addItem(new ItemStack(material, amount, damage));
+}
+```
+
+## 自动补全处理器
+如果希望为指令添加一个可变的自动补全处理器，可以使用`@TabComplete`注解，示例如下：
+```
+private static final String[] COMMON_WORDS = new String[]{"233","666","大吉大利，晚上吃鸡"};
+private static final String[] BOOLEANS = new String[]{"true","false"};
+@TabComplete(value = "sendmessage")
+public List<String> sendMessageTabComplete(String[] args){
+	switch(args.length){
+		case 1:
+		{
+			String prefix = args[args.length - 1];
+			return Arrays.stream(COMMON_WORDS).filter(value->value.startsWith(prefix)).collect(Collectors.toList());
+		}
+		case 2:
+		{
+			String prefix = args[args.length - 1];
+			return Arrays.stream(BOOLEANS).filter(value->value.startsWith(prefix)).collect(Collectors.toList());
+		}
+		default:
+			return Collections.emptyList();
+	}
+}
+```
