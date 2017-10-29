@@ -20,7 +20,7 @@ public class ExamplePlugin extends JavaPlugin{
 
 	@Override
 	public void onEnable() {
-		AnnoCommandManager.builder().name("example").plugin(this).build().addCommand(new ExampleCommand()).registerCommand();
+		AnnoCommandManager.builder().name("example").plugin(this).build().addHandler(new ExampleCommand()).registerCommand();
 	}
 }
 ```
