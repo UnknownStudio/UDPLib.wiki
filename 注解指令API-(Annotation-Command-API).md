@@ -121,6 +121,7 @@ public void give(Player player,
 ```java
 private static final String[] COMMON_WORDS = new String[]{"233","666","大吉大利，晚上吃鸡"};
 private static final String[] BOOLEANS = new String[]{"true","false"};
+
 @TabComplete("sendmessage") // 需要处理自动补全的指令
 public List<String> sendMessageTabComplete(String[] args){
 	switch(args.length){
