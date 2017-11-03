@@ -4,7 +4,7 @@ UDPL提供了非常简单易用的NMS API，本篇教程讲解如何使用NMS AP
 NMS API的绝大多数操作都在`NmsHelper`类进行，它目前有两个方法：
 ```java
 public static NmsNBT getNBT(); // 获取NMS NBT处理器
-public static NmsItemStack createItemStack(ItemStack itemStack); // 创建一个NMS ItemStack包装
+public static NmsItemStack createNmsItemStack(ItemStack itemStack); // 创建一个NMS ItemStack包装
 ```
 
 ## NmsNBT
