@@ -28,5 +28,5 @@ NBTTagCompound display = tag.getCompound("display");
 display.setString("Name", "UDPL Item");
 tag.set("display", display);
 nmsItemStack.setTag(tag);
-itemStack = nmsItemStack.getItemStack();
+itemStack = nmsItemStack.getBukkitItemStack();
 ```
