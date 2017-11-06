@@ -14,6 +14,24 @@ public static NmsItemStack createNmsItemStack(ItemStack itemStack); // 创建一
 来自Wiki的关于[NBT格式](https://minecraft-zh.gamepedia.com/NBT%E6%A0%BC%E5%BC%8F)的解释：
 > NBT（二进制命名标签）格式为Minecraft中用于向文件中存储数据的一种存储格式。Notch在此规范中为此格式作了简略的介绍。NBT格式以树形结构并配以许多标签的形式存储数据。所有的标签都有一个独立的ID和名称。最早的已知NBT格式版本是Minecraft Beta1.3中引入的19132；随着铁砧的引入，增加了一个整型数组变量，版本号也随之更新至19133。NBT标签的历史最早可以追溯到Minecraft Indev，当时只有0到10这11个标签可用。
 
+UDPL中NBT对照表如下：
+
+| team.unstudio.udpl.nms.nbt | net.minecraft.server | 对应Java类型 |
+| :------------------------: | :------------------: | :---------: |
+| NBTTagCompound | NBTTagCompound | Map\<String,NBTBase\> |
+| NBTTagList | NBTTagList | List\<NBTBase\> |
+| NBTTagByte | NBTTagByte | byte |
+| NBTTagShort | NBTTagShort | short |
+| NBTTagInt | NBTTagInt | int |
+| NBTTagLong | NBTTagLong | long |
+| NBTTagFloat | NBTTagFloat | float |
+| NBTTagDouble | NBTTagDouble | double |
+| NBTTagString | NBTTagString | String |
+| NBTTagByteArray | NBTTagByteArray | byte[] |
+| NBTTagIntArray | NBTTagIntArray | int[] |
+| NBTTagLongArray | NBTTagLongArray | long[] |
+| NBTTagEnd | NBTTagEnd |  |
+
 ## NmsItemStack
 `NmsItemStack`提供对`org.bukkit.inventory.ItemStack`的NMS直接操作的方法。例如，创建一个NmsItemStack对象：
 ```java
