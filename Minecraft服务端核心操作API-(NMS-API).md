@@ -3,7 +3,7 @@ UDPL提供了非常简单易用的NMS API，该API位于`team.unstudio.udpl.nms`
 ## NmsHelper
 NMS API的绝大多数操作都在`NmsHelper`类进行，它目前有两个方法：
 ```java
-public static NmsNBT getNBT(); // 获取NmsNBT实例
+public static NmsNBT getNmsNBT(); // 获取NmsNBT实例
 public static NmsItemStack createNmsItemStack(ItemStack itemStack); // 创建一个NmsItemStack实例
 ```
 
