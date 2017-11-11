@@ -45,4 +45,4 @@ key  |en-US                        |zh-CN
 test |Test                        ∞|测试
 i18n |Welcome use UDPL I18n API.   |欢迎使用UDPL I18n API。
 ```
-你可以通过 `SLangI18n.fromClassLoader(ClassLoader, String path)` 和 `SLangI18n.fromFile(File)` 加载你的 SLang 的 I18n 实现，将会使用 `SLangSpliter` 加载 SLang。你也可以自定义 `分割正则 separator` (`fromClassLoader(String separator, ClassLoader, String)`)，默认为 `"\\|"`。
+你可以通过 `SLangI18n.fromClassLoader(ClassLoader, String path)` 和 `SLangI18n.fromFile(File)` 加载你的 SLang 的 I18n 实现，将会使用 `SLangSpliter` 加载 SLang。你也可以自定义 `分割正则 separator` (`SLangI18n.fromClassLoader(String separator, ClassLoader, String)`)，默认为 `"\\|"`。
