@@ -18,16 +18,15 @@ public class ExamplePlugin extends JavaPlugin{
 	public void onEnable() {
 		// 保存到 DataFolder 并加载
 		PluginUtils.saveDirectory(this, "lang", false); // 将插件jar中的lang文件夹保存到插件配置文件夹内
-		I18N_FROM_FILE = new SimpleI18n(new File(getDataFolder(), "lang")); // 从文件载入国际化API
+		I18N_FROM_FILE = YamlI18n.fromFile(new File(getDataFolder(), "lang")); // 从文件载入国际化API
 
 		// 从 Jar 包中加载
-		I18N_FROM_CLASSLOADER = new ClassLoaderI18n(ExamplePlugin.class.getClassLoader(), "lang/"); // 从文件载入国际化API
+		I18N_FROM_CLASSLOADER = YamlI18n.fromClassLoader(ExamplePlugin.class.getClassLoader(), "lang/"); // 从 Jar 包中载入国际化API
 	}
 }
 ```
 
-* SimpleI18n 是加载已经保存在 `plugins/ExamplePlugin/lang/` 下的文件，**使用该方式更利于用户自定义语言文件！**
-* ClassLoaderI18n 是通过 `ClassLoader#getResources(String name)` 获取语言文件。
+* YamlI18n 可以加载文件夹中的语言文件或者是 Jar 包中的内容，**使用文件加载更利于用户自定义语言文件！**
 
 接下来向玩家发送国际化信息，例如：
 ```java
