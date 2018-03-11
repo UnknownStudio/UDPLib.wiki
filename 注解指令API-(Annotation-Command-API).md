@@ -3,6 +3,7 @@ UDPL提供了简单易用的注解指令API，并使用高效的ASM实现。它�
 ## 一个简单的指令
 注解指令API不需要实现任何接口，只需要使用`@Command`注解标记一个指令处理方法，使指令处理更加简单易懂。
 指令处理方法必须是一个`CommandSender`类型的参数，必须有`@Command`注解，返回类型建议为`void`（其他返回类型不接收）。
+
 一个简单的指令处理类：
 ```java
 public class ExampleCommand {
@@ -43,7 +44,7 @@ AnnoCommandManager.builder().name("example").plugin(this).build().addHandler(new
 ## 参数请求
 如上示例指令仅仅只能进行简单的指令处理，如果要求玩家输入参数，就需要使用`@Required`注解和`@Optional`注解，分别对应必要参数和可选参数。其中`@Required`注解的参数必须在第一个参数之后，而`@Optional`注解的参数必须在`@Required`注解之后。
 
->　在UDPLib 1.2.0版本以后，`@Required`和`@Optional`注解的参数可以不固定顺序，但是输入指令仍以`@Required`注解的参数在前，`@Optional`注解的参数在后的原则
+>　在UDPLib 1.2.0版本以后，`@Required`和`@Optional`注解的参数可以不固定顺序，但是输入指令仍遵循`@Required`注解的参数在前，`@Optional`注解的参数在后的原则。
 
 代码示例：
 ```java
