@@ -44,7 +44,7 @@ AnnoCommandManager.builder().name("example").plugin(this).build().addHandler(new
 ## 参数请求
 如上示例指令仅仅只能进行简单的指令处理，如果要求玩家输入参数，就需要使用`@Required`注解和`@Optional`注解，分别对应必要参数和可选参数。其中`@Required`注解的参数必须在第一个参数之后，而`@Optional`注解的参数必须在`@Required`注解之后。
 
->　在UDPLib 1.2.0版本以后，`@Required`和`@Optional`注解的参数可以不固定顺序，但是输入指令仍遵循`@Required`注解的参数在前，`@Optional`注解的参数在后的原则。
+>在UDPLib 1.2.0版本以后，`@Required`和`@Optional`注解的参数可以不固定顺序，但是输入指令仍遵循`@Required`注解的参数在前，`@Optional`注解的参数在后的原则。
 
 代码示例：
 ```java
