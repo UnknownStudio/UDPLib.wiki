@@ -133,7 +133,11 @@ public void give(Player player,
 ```
 
 ## 自动补全处理器
-如果希望为指令添加一个可变的自动补全处理器，可以使用`@TabComplete`注解。自动补全处理方法参数必须只有`String[]`类型的一个参数，且返回值必须是`List<String>`类型。示例如下：
+如果希望为指令添加一个可变的自动补全处理器，可以使用`@TabComplete`注解。自动补全处理方法参数必须只有`String[]`类型的一个参数，且返回值必须是`List<String>`类型。
+
+> 在UDPLib 1.2.0版本以后，自动补全处理器可以选择接收CommandSender，并且支持指定CommandSender类型和所需权限。
+
+示例如下：
 ```java
 private static final String[] COMMON_WORDS = new String[]{"233","666","大吉大利，晚上吃鸡"};
 private static final String[] BOOLEANS = new String[]{"true","false"};
