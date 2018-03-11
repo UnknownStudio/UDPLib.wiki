@@ -1,8 +1,8 @@
-UDPL提供了简单易用的注解指令API，它位于`team.unstudio.udpl.command`包下，本篇教程我们将讲解如何使用本API。
+UDPL提供了简单易用的注解指令API，并使用高效的ASM实现。它位于`team.unstudio.udpl.command`包下，本篇教程我们将讲解如何使用本API。
 
 ## 一个简单的指令
 注解指令API不需要实现任何接口，只需要使用`@Command`注解标记一个指令处理方法，使指令处理更加简单易懂。
-指令处理方法必须是一个`CommandSender`类型的参数，返回类型必须为`void`或`boolean`，必须有`@Command`注解。
+指令处理方法必须是一个`CommandSender`类型的参数，必须有`@Command`注解，返回类型建议为`void`（其他返回类型不接收）。
 一个简单的指令处理类：
 ```java
 public class ExampleCommand {
@@ -34,8 +34,15 @@ commands:
 ```
 编译插件，在游戏中拥有`example.sendmessage`权限的玩家输入`/example sendmessage`指令即可收到`Hello UDPL!`消息。
 
+### 不安全的指令注册
+如果你不希望修改plugin.yml文件，可以使用不安全的指令注册来直接注册指令。
+```java
+AnnoCommandManager.builder().name("example").plugin(this).build().addHandler(new ExampleCommand()).unsafeRegisterCommand();
+```
+
 ## 参数请求
 如上示例指令仅仅只能进行简单的指令处理，如果要求玩家输入参数，就需要使用`@Required`注解和`@Optional`注解，分别对应必要参数和可选参数。其中`@Required`注解的参数必须在第一个参数之后，而`@Optional`注解的参数必须在`@Required`注解之后。
+>>>　在UDPLib 1.2.0版本以后，`@Required`和`@Optional`注解的参数可以不固定顺序，但是输入指令仍以`@Required`注解的参数在前，`@Optional`注解的参数在后的原则
 代码示例：
 ```java
 @Command(value = "sendmessage",
@@ -95,12 +102,18 @@ public class MaterialParameterHandler implements CommandParameterHandler{
 			.collect(Collectors.toList());
 	}
 
+	@Override
+	public Class<?> getType() { // 补全的参数类型
+		return Material.class;
+	}
 }
 ```
 
 接下来，在指令注册中添加自定义的参数处理器:
 ```java
-AnnoCommandManager.builder().name("example").plugin(this).parameterHandler(Material.class, new MaterialParameterHandler()).build().addHandler(new ExampleCommand()).registerCommand();
+AnnoCommandManager.builder().name("example").plugin(this)
+.parameterHandler(new MaterialParameterHandler()) // 添加参数处理器
+.build().addHandler(new ExampleCommand()).registerCommand();
 ```
 
 现在，就可以在指令处理类中使用了，一个给予玩家物品的指令例子如下：
@@ -123,7 +136,7 @@ private static final String[] COMMON_WORDS = new String[]{"233","666","大吉大
 private static final String[] BOOLEANS = new String[]{"true","false"};
 
 @TabComplete("sendmessage") // 需要处理自动补全的指令
-public List<String> sendMessageTabComplete(String[] args){
+public List<String> sendMessageTabComplete(CommandSender sender, String[] args){
 	switch(args.length){
 		case 1:
 		{
